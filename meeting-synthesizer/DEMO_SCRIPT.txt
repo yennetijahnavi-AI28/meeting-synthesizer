@@ -1,0 +1,35 @@
+[0:00 — HOOK]
+Every single day, team meetings generate rich discussions, decisions, and action items, but manually translating transcripts into organized tasks in project trackers is slow, tedious, and prone to losing important details. That is why we built the Meeting Synthesizer, an automated agent designed to secure, capture, and orchestrate meeting follow-ups instantly.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+The Meeting Synthesizer is an AI-powered assistant built under the Agents for Business track using the Google Agent Development Kit and Model Context Protocol. It bridges the gap between raw team conversations and project management environments.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the screen, this project centers on security, integration, and structured workflows, providing a cinematic, automated gateway for teams to organize their deliverables without typing a single task card.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us walk through the architecture of how this agent operates. When a transcript is submitted, it first enters our Security Checkpoint node. If any violation is found, it directs to the Security Event Handler for safety. Otherwise, the clean text is forwarded to the Lead Orchestrator Agent. The Orchestrator uses ADK AgentTools to delegate tasks to two specialized sub-agents: the Notes Agent, which drafts summaries, and the Action Item Agent, which lists checklist tasks. These sub-agents utilize an MCP server on the side to lookup internal wiki resources, list active team members, and register tasks in the database. Finally, everything flows into the Human Review Checkpoint, where the manager has a final say to approve or request revisions before releasing the Final Output.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let us watch this in action within the interactive ADK playground. I am pasting our first test case transcript: "Bob Smith and Alice Vance discussed Project Titan. Alice needs to complete frontend setup by next Friday. Bob will handle backend migrations by Wednesday." When I hit send, notice how the workflow executes. The security checkpoint passes the clean text. The orchestrator delegates to the sub-agents, which automatically resolve team members and project contexts via MCP. Now, the playground UI pauses and prompts me for approval. When I reply "yes", the final beautifully formatted synthesis report and checklist are released. If I test our second case containing a raw email like "charlie@company.com" or phone number, the Security Checkpoint immediately scrubs them to "[REDACTED_EMAIL]" and "[REDACTED_PHONE]" to prevent leakage. And if an exploit prompt trying to inject commands is entered, the checkpoint blocks it immediately and outputs a clear security warning.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+This project shows how security and utility go hand in hand. The Security Checkpoint redacts PII and checks for prompt injections, keeping a structured audit log in security_audit.log for compliance. On the utility side, our stdio-based MCP Server provides direct integration, giving the agents real-time tools to fetch team availability and log new tasks dynamically.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+By saving project managers hours of manual entry and preventing data leaks, the Meeting Synthesizer shows how multi-agent collaboration and secure integrations can supercharge business operations. Thank you!
